@@ -149,7 +149,7 @@ export const projects: Project[] = [
     featured: false,
     gallery: [],
   },
-    {
+  /*  {
     id: "Algebratronics-87cd37",
     title: "jetboat",
     category: "CAD/Prototyping",
@@ -162,7 +162,7 @@ export const projects: Project[] = [
       "Algebratronics-87cd37_gallery_AgACAgQA_1d0d.jpg",
       "Algebratronics-87cd37_gallery_AgACAgQA_0b33.jpg",
     ],
-  },
+  },*/
   {
     id: "Algebratronics-bff4ab",
     title: "wire winding machine",
