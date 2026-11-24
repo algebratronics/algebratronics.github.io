@@ -48,7 +48,7 @@ export const projects: Project[] = [
       "Algebratronics-066db3_gallery_AgACAgQA_3c96.jpg",
     ],
   },
-  {
+/*  {
     id: "Algebratronics-fcd588",
     title: "Boat Design",
     category: "CAD/Prototyping",
@@ -56,8 +56,8 @@ export const projects: Project[] = [
     image: "Algebratronics-fcd588_img_AgACAgQA.jpg",
     featured: false,
     gallery: [],
-  },
-  {
+  },*/
+ /* {
     id: "Algebratronics-ab1f04",
     title: "Airboat 2",
     category: "CAD/Prototyping",
@@ -71,7 +71,7 @@ export const projects: Project[] = [
       "Algebratronics-ab1f04_gallery_AgACAgQA_57bf.jpg",
       "Algebratronics-ab1f04_gallery_AgACAgQA_70e5.jpg",
     ],
-  },
+  },*/
 
   {
     id: "Algebratronics-c3d60c",
