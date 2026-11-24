@@ -535,6 +535,14 @@ export const projects: Project[] = [
   // },
 ]
 
+// Image paths may be written with or without a leading "/" (e.g. "my-photo.jpg" or "/my-photo.jpg").
+// Pages live in folders (/projects/), so make every local path start from the site root.
+const fromSiteRoot = (path: string) => (path && !path.startsWith("/") && !/^https?:\/\//.test(path) ? `/${path}` : path)
+for (const project of projects) {
+  project.image = fromSiteRoot(project.image)
+  if (project.gallery) project.gallery = project.gallery.map(fromSiteRoot)
+}
+
 // All available categories for filtering
 export const projectCategories: ProjectCategory[] = [
   "PCB Design",
