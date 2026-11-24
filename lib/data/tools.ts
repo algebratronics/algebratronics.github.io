@@ -32,4 +32,12 @@ export const tools: Tool[] = [
     category: "Property",
     status: "beta",
   },
+  {
+    slug: "family-health-assistant",
+    name: "Family Health Assistant",
+    description:
+      "Family medicines, daily doses and the home pharmacy in one place, encrypted with the family's own key.",
+    category: "Health",
+    status: "beta",
+  },
 ]
