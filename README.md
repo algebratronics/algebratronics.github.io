@@ -5,8 +5,8 @@ Company website for [algebratronics.com](https://algebratronics.com). Built with
 ## How publishing works
 
 - Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site (`pnpm build` → `out/`) and publishes it to GitHub Pages.
-- This repo is the account's GitHub Pages user site, so it owns the custom domain `algebratronics.com`.
-- Every other public repo on this account with Pages turned on is served automatically at `algebratronics.com/<repo-name>/`. That is how the apps on the Tools page are published.
+- This repo is the GitHub Pages site of the `algebratronics` organization (`algebratronics.github.io`), so it owns the custom domain `algebratronics.com`. The domain is verified for the organization.
+- Every other public repo in the `algebratronics` organization with Pages turned on is served automatically at `algebratronics.com/<repo-name>/`. That is how the apps on the Tools page are published. New app repos must be created in the organization, not on a personal account.
 
 ## Adding a tool
 
