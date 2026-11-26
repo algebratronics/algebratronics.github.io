@@ -10,6 +10,8 @@ import { WEB3FORMS_ACCESS_KEY } from "@/lib/site-config"
 export function ContactContent() {
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" })
   const [isSubmitting, setIsSubmitting] = useState(false)
+  // Spam trap: a hidden checkbox people never see. Bots that tick every box get caught.
+  const [botcheck, setBotcheck] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -19,6 +21,11 @@ export function ContactContent() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (botcheck) {
+      // Looks like a bot: pretend it worked and send nothing.
+      setSubmitStatus("success")
+      return
+    }
     setIsSubmitting(true)
     setSubmitStatus("loading")
 
@@ -29,6 +36,7 @@ export function ContactContent() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
+          botcheck,
           from_name: "Algebratronics website",
           subject: `New Contact Form Submission: ${formData.subject}`,
           name: formData.name,
@@ -140,6 +148,17 @@ export function ContactContent() {
                 </p>
                 <form onSubmit={handleSubmit} className="bg-card p-10 rounded-2xl shadow-sm border border-border">
                   <h3 className="text-2xl font-bold mb-6 text-card-foreground">Send Us a Message</h3>
+                  <input
+                    type="checkbox"
+                    name="botcheck"
+                    className="hidden"
+                    style={{ display: "none" }}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    checked={botcheck}
+                    onChange={(e) => setBotcheck(e.target.checked)}
+                  />
                   {submitStatus === "success" && (
                     <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg text-green-800">
                       Thank you! Your message has been sent successfully. We&apos;ll get back to you soon.
